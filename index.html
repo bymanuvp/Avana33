@@ -30,10 +30,10 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            void: '#08080c',
+            void: '#09090d',
             surface: '#0f1017',
             panel: '#141620',
-            gold: '#e6b85c',
+            gold: '#f5b942',
             mystic: '#8b5cf6',
           }
         }
@@ -43,8 +43,8 @@
 
   <style>
     :root {
-      --bg-void: #08080c;
-      --gold: #e6b85c;
+      --bg-void: #09090d;
+      --gold: #f5b942;
       --violet: #8b5cf6;
     }
 
@@ -57,30 +57,30 @@
     /* Fondo atmosférico místico con sutil cuadrícula y nebulosas celestiales */
     .mystic-backdrop {
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.13) 0%, transparent 45%),
-        radial-gradient(circle at 82% 24%, rgba(230, 184, 92, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(245, 185, 66, 0.10) 0%, transparent 45%),
         radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
         linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
 
-    /* Portada panorámica fusionada con el gris estudio del retrato (#26282e -> #0d0e13) */
+    /* Portada panorámica fusionada con el gris carbón estudio (#23252a -> #09090d) */
     .hero-studio-merge {
       background:
-        radial-gradient(ellipse 68% 85% at 76% 42%, rgba(56, 59, 68, 0.72) 0%, rgba(38, 40, 46, 0.55) 42%, rgba(13, 14, 19, 0.96) 88%),
-        linear-gradient(125deg, #0d0e13 0%, #171820 48%, #26282e 100%);
+        radial-gradient(ellipse 66% 86% at 78% 45%, rgba(56, 59, 68, 0.74) 0%, rgba(35, 37, 42, 0.62) 45%, rgba(9, 9, 13, 0.96) 90%),
+        linear-gradient(125deg, #09090d 0%, #151720 46%, #23252a 100%);
     }
 
-    /* Máscara radial/lineal para fundir los bordes de la fotografía sin cortes */
+    /* Máscara degradada suave en bordes izquierdo e inferior sin recortar la parte superior de la gorra */
     .portrait-seamless-mask {
       -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, black 32%, black 88%, transparent 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, black 12%, black 76%, transparent 100%);
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, black 32%, black 92%, transparent 100%),
+        linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, black 32%, black 88%, transparent 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, black 12%, black 76%, transparent 100%);
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, black 32%, black 92%, transparent 100%),
+        linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
       mask-composite: intersect;
     }
 
@@ -95,7 +95,7 @@
     }
     @keyframes mysticFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
 
     .sacred-spin-cw {
@@ -127,7 +127,7 @@
       transition: opacity 0.3s ease;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(230, 184, 92, 0.14),
+        rgba(245, 185, 66, 0.14),
         rgba(139, 92, 246, 0.08) 40%,
         transparent 75%
       );
@@ -137,8 +137,8 @@
       opacity: 1;
     }
     .tilt-card:hover {
-      border-color: rgba(230, 184, 92, 0.42);
-      box-shadow: 0 18px 42px -15px rgba(0, 0, 0, 0.75), 0 0 24px -8px rgba(139, 92, 246, 0.25);
+      border-color: rgba(245, 185, 66, 0.45);
+      box-shadow: 0 18px 42px -15px rgba(0, 0, 0, 0.78), 0 0 26px -8px rgba(139, 92, 246, 0.28);
     }
 
     /* Animación suave de aparición al hacer scroll */
@@ -156,27 +156,27 @@
       width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #08080c;
+      background: #09090d;
     }
     ::-webkit-scrollbar-thumb {
       background: #252736;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #e6b85c;
+      background: #f5b942;
     }
   </style>
 </head>
-<body class="mystic-backdrop font-sans antialiased selection:bg-[#e6b85c] selection:text-black">
+<body class="mystic-backdrop font-sans antialiased selection:bg-[#f5b942] selection:text-black">
 
   <!-- =========================================================
-       LIENZO DE PARTÍCULAS MÍSTICAS (POLVO ESTELAR DORADO Y VIOLETA)
+       1. LIENZO DE PARTÍCULAS MÍSTICAS (POLVO ESTELAR DORADO Y VIOLETA)
   ========================================================== -->
-  <canvas id="mystic-particles" class="fixed inset-0 pointer-events-none z-0 opacity-85" aria-hidden="true"></canvas>
+  <canvas id="mystic-particles" class="fixed inset-0 pointer-events-none z-0 opacity-90" aria-hidden="true"></canvas>
 
-  <!-- Geometría Sagrada Flotante en Segundo Plano -->
+  <!-- Geometría Sagrada Flotante en Segundo Plano (Estrella de Metatrón y Anillos Armónicos) -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center opacity-20" aria-hidden="true">
-    <svg class="w-[780px] h-[780px] sm:w-[980px] sm:h-[980px] text-[#e6b85c]" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="w-[780px] h-[780px] sm:w-[980px] sm:h-[980px] text-[#f5b942]" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g class="sacred-spin-cw">
         <circle cx="300" cy="300" r="265" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 6"/>
         <circle cx="300" cy="300" r="210" stroke="#8b5cf6" stroke-width="0.7"/>
@@ -196,14 +196,14 @@
   </div>
 
   <!-- =========================================================
-       1. BARRA DE NAVEGACIÓN FIJA CON LOGOTIPO GEOMÉTRICO AVANA³³
+       2. BARRA DE NAVEGACIÓN SUPERIOR FIJA CON LOGOTIPO GEOMÉTRICO AVANA³³
   ========================================================== -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-[#08080c]/85 backdrop-blur-xl border-b border-white/10">
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#09090d]/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
 
-      <!-- Logotipo Oficial AVANA³³ (ΛVΛNΛ³³ sin travesaño en las A) -->
+      <!-- Logotipo Oficial AVANA³³ (ΛVΛNΛ³³ sin travesaño horizontal en las A) -->
       <a href="#inicio" class="group flex items-center gap-3 focus:outline-none" aria-label="AVANA³³ Inicio">
-        <div class="flex items-center px-3 py-1.5 rounded-xl bg-black/90 border border-white/15 group-hover:border-[#e6b85c]/60 shadow-inner transition-all">
+        <div class="flex items-center px-3 py-1.5 rounded-xl bg-black/90 border border-white/15 group-hover:border-[#f5b942]/60 shadow-inner transition-all">
           <svg class="h-5 w-auto" viewBox="0 0 226 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AVANA 33">
             <!-- Λ -->
             <path d="M6 38L20 8L34 38" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -216,27 +216,27 @@
             <!-- Λ -->
             <path d="M150 38L164 8L178 38" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
             <!-- 33 en superíndice -->
-            <text x="184" y="21" fill="#e6b85c" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16">33</text>
+            <text x="184" y="21" fill="#f5b942" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16">33</text>
           </svg>
         </div>
-        <span class="hidden sm:inline-block font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase">Official EPK</span>
+        <span class="hidden sm:inline-block font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase">OFFICIAL EPK</span>
       </a>
 
       <!-- Enlaces de Navegación Desktop -->
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-300">
-        <a href="#setup" class="hover:text-[#e6b85c] transition-colors">Cabina &amp; Setup</a>
-        <a href="#sesiones" class="hover:text-[#e6b85c] transition-colors">Sesiones</a>
-        <a href="#certificaciones" class="hover:text-[#e6b85c] transition-colors flex items-center gap-1.5">
+        <a href="#setup" class="hover:text-[#f5b942] transition-colors">Cabina &amp; Setup</a>
+        <a href="#sesiones" class="hover:text-[#f5b942] transition-colors">Sesiones</a>
+        <a href="#certificaciones" class="hover:text-[#f5b942] transition-colors flex items-center gap-1.5">
           <span>Certificaciones</span>
           <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#8b5cf6]/20 text-purple-300 border border-[#8b5cf6]/40">97h</span>
         </a>
-        <a href="#redes" class="hover:text-[#e6b85c] transition-colors">Instagram</a>
-        <a href="#booking" class="hover:text-[#e6b85c] transition-colors">Booking</a>
+        <a href="#redes" class="hover:text-[#f5b942] transition-colors">Instagram</a>
+        <a href="#booking" class="hover:text-[#f5b942] transition-colors">Booking</a>
       </nav>
 
-      <!-- Botón Rápido + Menú Móvil -->
+      <!-- Botón Destacado CONTRATAR + Menú Móvil -->
       <div class="flex items-center gap-2">
-        <a href="#booking" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#e6b85c] to-amber-500 hover:brightness-110 text-black font-display font-bold text-xs tracking-wide shadow-md shadow-[#e6b85c]/20 transition-all">
+        <a href="#booking" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#f5b942] to-amber-500 hover:brightness-110 text-black font-display font-bold text-xs tracking-wide shadow-md shadow-[#f5b942]/20 transition-all">
           CONTRATAR
         </a>
         <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:bg-white/10" aria-label="Abrir menú">
@@ -251,47 +251,49 @@
     <div id="mobile-menu" class="hidden md:hidden bg-[#0f1017]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-4 space-y-1.5">
       <a href="#setup" class="block px-3 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:bg-white/5">Cabina &amp; Setup</a>
       <a href="#sesiones" class="block px-3 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:bg-white/5">Sesiones</a>
-      <a href="#certificaciones" class="block px-3 py-2 rounded-lg text-xs font-medium text-purple-300 hover:bg-[#8b5cf6]/10">Certificaciones (97h)</a>
+      <a href="#certificaciones" class="block px-3 py-2 rounded-lg text-xs font-medium text-purple-300 hover:bg-[#8b5cf6]/10">Certificaciones 97h</a>
       <a href="#redes" class="block px-3 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:bg-white/5">Instagram &amp; Redes</a>
-      <a href="#booking" class="block px-3 py-2 rounded-lg text-xs font-bold text-[#e6b85c] hover:bg-[#e6b85c]/10">Booking</a>
+      <a href="#booking" class="block px-3 py-2 rounded-lg text-xs font-bold text-[#f5b942] hover:bg-[#f5b942]/10">Booking</a>
     </div>
   </header>
 
   <!-- =========================================================
-       2. PORTADA PANORÁMICA APAISADA FUSIONADA CON RETRATO DE ESTUDIO
+       3. PORTADA PANORÁMICA APAISADA FUSIONADA (MIN-HEIGHT: 640PX)
   ========================================================== -->
   <section id="inicio" class="relative z-10 pt-24 sm:pt-28 pb-12 sm:pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
 
-      <!-- Contenedor Apaisado Unificado con el Fondo Gris Estudio de tu Fotografía -->
-      <div class="hero-studio-merge relative rounded-3xl border border-white/15 shadow-2xl overflow-hidden">
+      <!-- Contenedor Apaisado de al menos 640px de altura para encuadrar retrato completo sin cortar gorra -->
+      <div class="hero-studio-merge relative rounded-3xl border border-white/15 shadow-2xl overflow-hidden min-h-[640px] flex items-stretch">
 
-        <!-- Destello celestial sutil tras el retrato y el logotipo -->
+        <!-- Destellos celestiales sutiles -->
         <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#8b5cf6]/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#e6b85c]/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#f5b942]/12 blur-3xl"></div>
 
-        <!-- Geometría Sagrada Sutil Integrada en la Portada -->
-        <svg class="pointer-events-none absolute right-[12%] top-1/2 -translate-y-1/2 w-[380px] h-[380px] text-[#e6b85c]/15 sacred-spin-cw" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <!-- Geometría Sagrada Integrada en la Portada -->
+        <svg class="pointer-events-none absolute right-[10%] top-1/2 -translate-y-1/2 w-[420px] h-[420px] text-[#f5b942]/15 sacred-spin-cw" viewBox="0 0 300 300" fill="none" aria-hidden="true">
           <circle cx="150" cy="150" r="136" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 5"/>
           <circle cx="150" cy="150" r="102" stroke="#8b5cf6" stroke-width="0.8" stroke-opacity="0.45"/>
           <polygon points="150,18 264,216 36,216" stroke="currentColor" stroke-width="0.7" fill="none"/>
           <polygon points="150,282 264,84 36,84" stroke="currentColor" stroke-width="0.7" fill="none"/>
         </svg>
 
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center min-h-[410px] sm:min-h-[450px]">
+        <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[640px]">
 
-          <!-- COLUMNA IZQUIERDA: Logotipo Geométrico AVANA³³, Bio y Acciones -->
-          <div class="lg:col-span-7 p-6 sm:p-10 lg:pr-4 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#e6b85c]/30 text-[11px] font-mono text-[#e6b85c]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#e6b85c] animate-ping"></span>
-              <span>ELECTRONIC PRESS KIT · GRANADA / ESPAÑA</span>
+          <!-- COLUMNA IZQUIERDA: Etiqueta, Logotipo Geométrico AVANA³³, Bio y Botones -->
+          <div class="lg:col-span-7 p-6 sm:p-10 lg:pr-4 flex flex-col justify-center space-y-5">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#f5b942]/30 text-[11px] font-mono text-[#f5b942]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#f5b942] animate-ping"></span>
+                <span>ELECTRONIC PRESS KIT · GRANADA / ESPAÑA</span>
+              </span>
             </div>
 
-            <!-- Logotipo Principal Geométrico AVANA³³ (ΛVΛNΛ³³ sin travesaño en las A) -->
+            <!-- Logotipo Principal Geométrico AVANA³³ (ΛVΛNΛ³³ sin travesaño horizontal en las A) -->
             <div>
               <h1 class="sr-only">AVANA 33 — Electronic Press Kit Oficial</h1>
               <div class="inline-flex items-center gap-4">
-                <svg class="h-12 sm:h-16 w-auto drop-shadow-[0_4px_24px_rgba(230,184,92,0.22)]" viewBox="0 0 364 78" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AVANA 33">
+                <svg class="h-14 sm:h-16 w-auto drop-shadow-[0_4px_24px_rgba(245,185,66,0.24)]" viewBox="0 0 364 78" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AVANA 33">
                   <!-- Λ -->
                   <path d="M8 68L30 14L52 68" stroke="#FFFFFF" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
                   <!-- V -->
@@ -303,31 +305,31 @@
                   <!-- Λ -->
                   <path d="M242 68L264 14L286 68" stroke="#FFFFFF" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
                   <!-- 33 en superíndice -->
-                  <text x="298" y="34" fill="#e6b85c" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="29">33</text>
+                  <text x="298" y="34" fill="#f5b942" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="29">33</text>
                 </svg>
               </div>
-              <p class="font-display font-medium text-sm sm:text-base text-zinc-200 mt-2.5">
+              <p class="font-display font-medium text-sm sm:text-base text-zinc-200 mt-3">
                 Manuel Vargas Pattison <span class="text-zinc-500 mx-1">·</span>
                 <span class="text-purple-300 font-mono text-xs sm:text-sm">97h Acreditadas Academia FONICA</span>
               </p>
             </div>
 
-            <!-- Bio Concisa -->
+            <!-- Descripción artística de sus sesiones hipnóticas -->
             <p class="text-zinc-200/90 text-xs sm:text-[15px] leading-relaxed max-w-xl">
-              Sesiones hipnóticas y lectura precisa de pista de baile. Un viaje sonoro que fusiona la percusión orgánica del <strong class="text-white">Afro House</strong> y el groove del <strong class="text-white">Tech House</strong> con la atmósfera envolvente del <strong class="text-white">Techno</strong> y el <strong class="text-white">Trance</strong>.
+              Sesiones hipnóticas y lectura precisa de pista de baile. Un viaje sonoro envolvente que fusiona la percusión orgánica del <strong class="text-white">Afro House</strong> y el groove hipnótico del <strong class="text-white">Tech House</strong> con la profundidad atmosférica del <strong class="text-white">Techno</strong> y el <strong class="text-white">Trance</strong>.
             </p>
 
-            <!-- Pills de Géneros -->
+            <!-- Píldoras de Estilos -->
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full bg-black/55 border border-[#8b5cf6]/40 text-purple-200 font-mono text-xs">Techno</span>
               <span class="px-3 py-1 rounded-full bg-black/55 border border-[#8b5cf6]/40 text-purple-200 font-mono text-xs">Trance</span>
-              <span class="px-3 py-1 rounded-full bg-black/55 border border-[#e6b85c]/40 text-[#e6b85c] font-mono text-xs">Afro House</span>
-              <span class="px-3 py-1 rounded-full bg-black/55 border border-[#e6b85c]/40 text-[#e6b85c] font-mono text-xs">Tech House</span>
+              <span class="px-3 py-1 rounded-full bg-black/55 border border-[#f5b942]/40 text-[#f5b942] font-mono text-xs">Afro House</span>
+              <span class="px-3 py-1 rounded-full bg-black/55 border border-[#f5b942]/40 text-[#f5b942] font-mono text-xs">Tech House</span>
             </div>
 
-            <!-- Botones CTA -->
+            <!-- Dos Botones Principales -->
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#sesiones" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#e6b85c] to-amber-500 hover:brightness-110 text-black font-display font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-[#e6b85c]/20 transition-all">
+              <a href="#sesiones" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f5b942] to-amber-500 hover:brightness-110 text-black font-display font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-[#f5b942]/20 transition-all">
                 Escuchar Sesiones
               </a>
               <a href="#booking" class="px-5 py-2.5 rounded-xl bg-black/60 hover:bg-white/10 border border-white/20 text-white font-display font-semibold text-xs sm:text-sm tracking-wide backdrop-blur-md transition-all">
@@ -336,28 +338,40 @@
             </div>
           </div>
 
-          <!-- COLUMNA DERECHA: Retrato de Estudio Fusionado Sin Cortes con el Fondo -->
-          <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end h-[340px] sm:h-[430px] lg:h-[460px] overflow-hidden">
+          <!-- COLUMNA DERECHA: Retrato de Estudio Completo con Encuadre Íntegro (Sin Cortar la Gorra) -->
+          <div class="lg:col-span-5 relative flex items-start justify-center lg:justify-end min-h-[460px] lg:min-h-[640px] h-full overflow-hidden">
             <img
               src="photo_2026-12-09_19-27-09.jpg"
-              alt="AVANA³³ — Manuel Vargas Pattison retrato de estudio"
-              class="portrait-seamless-mask mystic-float h-[108%] w-auto max-w-none object-cover object-top select-none"
-              onerror="this.style.display='none'; document.getElementById('hero-silhouette-fallback').classList.remove('hidden');"
+              alt="AVANA³³ — Manuel Vargas Pattison retrato de estudio con brazos cruzados y gorra"
+              style="object-fit: contain; object-position: right top; height: 100%; padding-top: 16px;"
+              class="portrait-seamless-mask mystic-float w-full max-w-none select-none"
+              onerror="this.style.display='none'; document.getElementById('hero-portrait-fallback').classList.remove('hidden');"
             />
 
-            <!-- Respaldo visual elegante si la imagen local aún no está en la carpeta durante la vista previa -->
-            <div id="hero-silhouette-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center">
+            <!-- Respaldo visual SVG limpio por si la foto local aún no está cargada en la vista previa -->
+            <div id="hero-portrait-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 pt-8 text-center">
               <div class="relative flex items-center justify-center">
-                <div class="w-44 h-44 rounded-full bg-gradient-to-b from-[#e6b85c]/20 to-[#8b5cf6]/15 blur-xl absolute"></div>
-                <svg class="w-40 h-44 text-zinc-200/85 relative z-10 mystic-float" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="90" cy="100" r="82" stroke="#e6b85c" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"/>
-                  <circle cx="90" cy="64" r="24" stroke="currentColor" stroke-width="2.2"/>
-                  <path d="M68 54C74 44 106 44 112 54" stroke="#e6b85c" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M40 162C46 124 64 108 90 108C116 108 134 124 140 162" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M58 134H122" stroke="#e6b85c" stroke-width="2" stroke-linecap="round"/>
+                <div class="w-52 h-52 rounded-full bg-gradient-to-b from-[#f5b942]/20 to-[#8b5cf6]/15 blur-xl absolute"></div>
+                <svg class="w-48 h-80 text-zinc-200/90 relative z-10 mystic-float" viewBox="0 0 200 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silueta retrato de estudio AVANA 33">
+                  <!-- Aro cósmico -->
+                  <circle cx="100" cy="170" r="92" stroke="#f5b942" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 4"/>
+                  <!-- Gorra completa con aire superior -->
+                  <path d="M74 52C74 36 126 36 126 52" stroke="#f5b942" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M68 52H134" stroke="#f5b942" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- Cabeza y barba -->
+                  <circle cx="100" cy="70" r="21" stroke="currentColor" stroke-width="2.2"/>
+                  <!-- Torso y brazos cruzados -->
+                  <path d="M52 156C56 116 74 102 100 102C126 102 144 116 148 156" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M64 134H136" stroke="#f5b942" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M68 144H132" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Piernas de cuerpo entero -->
+                  <path d="M70 156L66 286H88L98 202H102L112 286H134L130 156" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Zapatillas -->
+                  <path d="M60 286H90V298H58C58 291 60 286 60 286Z" stroke="#f5b942" stroke-width="1.8"/>
+                  <path d="M110 286H140C140 286 142 291 142 298H110V286Z" stroke="#f5b942" stroke-width="1.8"/>
                 </svg>
               </div>
-              <span class="font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase mt-2">AVANA³³ · Studio Portrait</span>
+              <span class="font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase mt-2">AVANA³³ · Studio Portrait (photo_2026-12-09_19-27-09.jpg)</span>
             </div>
           </div>
 
@@ -367,22 +381,22 @@
   </section>
 
   <!-- =========================================================
-       3. CABINA PROPIA & ECOSISTEMA TÉCNICO (#setup)
+       4. CABINA PROPIA & ECOSISTEMA TÉCNICO (#setup)
   ========================================================== -->
   <section id="setup" class="reveal-section relative z-10 py-14 sm:py-20 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="mb-8">
-        <span class="font-mono text-[11px] tracking-[0.22em] text-[#e6b85c] uppercase">CABINA PROPIA &amp; RIDER TÉCNICO</span>
+        <span class="font-mono text-[11px] tracking-[0.22em] text-[#f5b942] uppercase">CABINA PROPIA &amp; RIDER TÉCNICO</span>
         <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
-          Equipamiento Principal &amp; Ecosistema DJ
+          Cabina &amp; Setup Técnico
         </h2>
       </div>
 
-      <!-- Tarjeta Horizontal Destacada: Denon DJ Prime 4+ -->
-      <div class="tilt-card rounded-3xl bg-panel/90 backdrop-blur-md border border-[#e6b85c]/30 p-5 sm:p-7 shadow-2xl mb-6">
+      <!-- Tarjeta Destacada de Equipo Propio: Denon DJ Prime 4+ -->
+      <div class="tilt-card rounded-3xl bg-panel/90 backdrop-blur-md border border-[#f5b942]/35 p-5 sm:p-7 shadow-2xl mb-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
 
-          <!-- Imagen de la Denon DJ Prime 4+ con Respaldo Vectorial HD -->
+          <!-- Imagen de la Denon DJ Prime 4+ con Respaldo Vectorial Detallado -->
           <div class="lg:col-span-6">
             <div class="rounded-2xl overflow-hidden bg-white p-4 border border-white/15 shadow-inner">
               <img
@@ -397,11 +411,11 @@
                 <svg viewBox="0 0 880 440" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Denon DJ Prime 4+">
                   <rect width="880" height="440" rx="14" fill="#090a10"/>
                   <!-- Pantalla táctil articulada 10.1" -->
-                  <rect x="285" y="14" width="310" height="138" rx="10" fill="#171923" stroke="#e6b85c" stroke-width="1.6"/>
+                  <rect x="285" y="14" width="310" height="138" rx="10" fill="#171923" stroke="#f5b942" stroke-width="1.6"/>
                   <rect x="296" y="23" width="288" height="120" rx="6" fill="#05060a"/>
-                  <text x="310" y="40" fill="#e6b85c" font-family="monospace" font-size="10.5" font-weight="bold">ENGINE DJ 10.1" · 4-DECK STANDALONE</text>
+                  <text x="310" y="40" fill="#f5b942" font-family="monospace" font-size="10.5" font-weight="bold">ENGINE DJ 10.1" · 4-DECK STANDALONE</text>
                   <path d="M310 72 Q 355 50, 400 72 T 490 72 T 572 72" stroke="#8b5cf6" stroke-width="2.6" fill="none"/>
-                  <path d="M310 102 Q 355 124, 400 102 T 490 102 T 572 102" stroke="#e6b85c" stroke-width="2.6" fill="none"/>
+                  <path d="M310 102 Q 355 124, 400 102 T 490 102 T 572 102" stroke="#f5b942" stroke-width="2.6" fill="none"/>
                   <!-- Chasis principal -->
                   <rect x="24" y="160" width="832" height="260" rx="14" fill="#12141e" stroke="#282b3a" stroke-width="2"/>
                   <!-- Deck Izquierdo -->
@@ -410,7 +424,7 @@
                   <circle cx="156" cy="274" r="21" fill="#161926" stroke="#ffffff" stroke-width="1.5"/>
                   <!-- Pads Izquierdos -->
                   <rect x="86" y="352" width="30" height="14" rx="3" fill="#8b5cf6" fill-opacity="0.7"/>
-                  <rect x="122" y="352" width="30" height="14" rx="3" fill="#e6b85c" fill-opacity="0.7"/>
+                  <rect x="122" y="352" width="30" height="14" rx="3" fill="#f5b942" fill-opacity="0.7"/>
                   <rect x="158" y="352" width="30" height="14" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
                   <rect x="194" y="352" width="30" height="14" rx="3" fill="#34d399" fill-opacity="0.7"/>
                   <!-- Mezclador Central 4 Canales -->
@@ -419,13 +433,13 @@
                   <rect x="398" y="308" width="12" height="60" rx="3" fill="#2b2e3d"/>
                   <rect x="470" y="308" width="12" height="60" rx="3" fill="#2b2e3d"/>
                   <rect x="532" y="308" width="12" height="60" rx="3" fill="#2b2e3d"/>
-                  <rect x="412" y="386" width="56" height="10" rx="3" fill="#e6b85c"/>
+                  <rect x="412" y="386" width="56" height="10" rx="3" fill="#f5b942"/>
                   <!-- Deck Derecho -->
                   <text x="724" y="194" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="bold" letter-spacing="2">PRIME 4+</text>
-                  <circle cx="724" cy="274" r="58" fill="#08090e" stroke="#e6b85c" stroke-width="3.5"/>
+                  <circle cx="724" cy="274" r="58" fill="#08090e" stroke="#f5b942" stroke-width="3.5"/>
                   <circle cx="724" cy="274" r="21" fill="#161926" stroke="#ffffff" stroke-width="1.5"/>
                   <!-- Pads Derechos -->
-                  <rect x="654" y="352" width="30" height="14" rx="3" fill="#e6b85c" fill-opacity="0.7"/>
+                  <rect x="654" y="352" width="30" height="14" rx="3" fill="#f5b942" fill-opacity="0.7"/>
                   <rect x="690" y="352" width="30" height="14" rx="3" fill="#8b5cf6" fill-opacity="0.7"/>
                   <rect x="726" y="352" width="30" height="14" rx="3" fill="#34d399" fill-opacity="0.7"/>
                   <rect x="762" y="352" width="30" height="14" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
@@ -436,12 +450,12 @@
 
           <!-- Detalles Técnicos Denon DJ Prime 4+ -->
           <div class="lg:col-span-6 space-y-3.5">
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-[#e6b85c]/15 border border-[#e6b85c]/35 text-[#e6b85c] font-mono text-[11px] font-semibold">
-              CABINA PROPIA AUTÓNOMA
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-[#f5b942]/15 border border-[#f5b942]/35 text-[#f5b942] font-mono text-[11px] font-semibold">
+              EQUIPO PROPIO · CABINA AUTÓNOMA
             </div>
             <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Denon DJ Prime 4+</h3>
             <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
-              Sistema autónomo de 4 canales sin necesidad de ordenador, preparado para desplegar cabina completa en salas sin instalación fija, terrazas, eventos privados y sesiones híbridas.
+              Sistema autónomo de 4 canales sin necesidad de ordenador, preparado para desplegar cabina profesional completa en clubes sin instalación fija, terrazas, eventos privados y sesiones híbridas.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono text-[11px] text-zinc-200">
               <div class="px-3 py-2 rounded-xl bg-black/55 border border-white/10">▸ 4-Deck Standalone Engine DJ</div>
@@ -454,21 +468,21 @@
         </div>
       </div>
 
-      <!-- Ecosistema Técnico Complementario (4 Tarjetas Compactas con Relieve) -->
+      <!-- Tarjetas del Ecosistema Técnico que Domina -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="tilt-card p-5 rounded-2xl bg-panel/85 border border-white/10">
           <span class="font-mono text-[10px] text-purple-300 uppercase font-semibold">ESTÁNDAR DE CLUB</span>
           <h3 class="font-display font-bold text-base text-white mt-1">AlphaTheta / Pioneer DJ</h3>
           <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed">
-            Dominio en cabinas equipadas con reproductores <strong class="text-zinc-200">CDJ-3000</strong> y mesas <strong class="text-zinc-200">DJM-900NXS2</strong> / <strong class="text-zinc-200">DJM-3000</strong>.
+            Dominio total en cabinas equipadas con reproductores <strong class="text-zinc-200">CDJ-3000</strong> y mesas <strong class="text-zinc-200">DJM-900NXS2</strong> / <strong class="text-zinc-200">DJM-3000</strong>.
           </p>
         </div>
 
         <div class="tilt-card p-5 rounded-2xl bg-panel/85 border border-white/10">
-          <span class="font-mono text-[10px] text-[#e6b85c] uppercase font-semibold">HÍBRIDO &amp; ANALÓGICO</span>
+          <span class="font-mono text-[10px] text-[#f5b942] uppercase font-semibold">HÍBRIDO &amp; ANALÓGICO</span>
           <h3 class="font-display font-bold text-base text-white mt-1">Traktor + MODEL 1</h3>
           <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed">
-            Control digital en <strong class="text-zinc-200">Traktor Pro</strong> combinado con mesas analógicas <strong class="text-zinc-200">PLAYdifferently MODEL 1</strong>.
+            Control digital en <strong class="text-zinc-200">Native Instruments Traktor</strong> combinado con mesas analógicas <strong class="text-zinc-200">PLAYdifferently MODEL 1</strong>.
           </p>
         </div>
 
@@ -476,15 +490,15 @@
           <span class="font-mono text-[10px] text-purple-300 uppercase font-semibold">GESTIÓN &amp; ARMONÍA</span>
           <h3 class="font-display font-bold text-base text-white mt-1">rekordbox &amp; Engine DJ</h3>
           <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed">
-            Librerías preparadas con claves armónicas <strong class="text-zinc-200">Camelot</strong>, hot cues estructurados y unidades <strong class="text-zinc-200">USB pro</strong> redundantes.
+            Librerías estructuradas en <strong class="text-zinc-200">rekordbox</strong> con claves armónicas <strong class="text-zinc-200">Camelot</strong>, hot cues y memorias USB redundantes.
           </p>
         </div>
 
         <div class="tilt-card p-5 rounded-2xl bg-panel/85 border border-white/10">
-          <span class="font-mono text-[10px] text-[#e6b85c] uppercase font-semibold">TÉCNICA CLÁSICA</span>
-          <h3 class="font-display font-bold text-base text-white mt-1">Vinilo &amp; Platos</h3>
+          <span class="font-mono text-[10px] text-[#f5b942] uppercase font-semibold">TÉCNICA CLÁSICA</span>
+          <h3 class="font-display font-bold text-base text-white mt-1">Platos &amp; Vinilo</h3>
           <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed">
-            Mezcla tradicional sobre <strong class="text-zinc-200">platos giradiscos</strong>: sincronización de oído y control táctil orgánico.
+            Mezcla tradicional sobre <strong class="text-zinc-200">platos giradiscos / vinilo</strong>: sincronización de oído y control táctil orgánico.
           </p>
         </div>
       </div>
@@ -492,7 +506,7 @@
   </section>
 
   <!-- =========================================================
-       4. SESIONES EN DIRECTO & AUDIO (#sesiones)
+       5. SESIONES EN DIRECTO & AUDIO (#sesiones)
   ========================================================== -->
   <section id="sesiones" class="reveal-section relative z-10 py-14 sm:py-20 border-t border-white/10 bg-surface/40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -505,18 +519,18 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <a href="https://www.youtube.com/@AVANA33-life" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-zinc-200 transition-colors">
-            Canal YouTube @AVANA33-life ↗
+            Canal Oficial YouTube (@AVANA33-life) ↗
           </a>
-          <a href="https://soundcloud.com/avana33" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#e6b85c]/15 hover:bg-[#e6b85c]/25 border border-[#e6b85c]/35 text-[11px] font-mono text-[#e6b85c] transition-colors">
+          <a href="https://soundcloud.com/avana33" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#f5b942]/15 hover:bg-[#f5b942]/25 border border-[#f5b942]/35 text-[11px] font-mono text-[#f5b942] transition-colors">
             SoundCloud ↗
           </a>
         </div>
       </div>
 
-      <!-- Reproductor Embebido de SoundCloud -->
+      <!-- Reproductor Integrado de SoundCloud -->
       <div class="tilt-card mb-8 p-4 rounded-2xl bg-panel/90 border border-white/10">
         <div class="flex items-center justify-between mb-2.5 relative z-10">
-          <span class="font-mono text-[11px] text-[#e6b85c] font-semibold">SOUNDCLOUD STREAM · soundcloud.com/avana33</span>
+          <span class="font-mono text-[11px] text-[#f5b942] font-semibold">SOUNDCLOUD STREAM · soundcloud.com/avana33</span>
         </div>
         <div class="rounded-xl overflow-hidden bg-black relative z-10">
           <iframe
@@ -526,12 +540,12 @@
             scrolling="no"
             frameborder="no"
             allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/avana33&color=%23e6b85c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/avana33&color=%23f5b942&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
           </iframe>
         </div>
       </div>
 
-      <!-- Cuadrícula 2x2 de Sesiones Reales en YouTube -->
+      <!-- Grid con las 4 Sesiones Reales de YouTube (youtube-nocookie.com + botón directo Ver en YouTube ↗) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
         <!-- 1. oLvQK5gDTlg -->
@@ -552,7 +566,7 @@
               <span class="font-mono text-[10px] text-purple-300 uppercase">TECHNO / MODULAR</span>
               <h3 class="font-display font-bold text-sm sm:text-base text-white mt-0.5">AVANA33 · SETUP TRAKTOR + MODEL 1</h3>
             </div>
-            <a href="https://youtu.be/oLvQK5gDTlg" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#e6b85c]/20 border border-white/15 hover:border-[#e6b85c]/45 text-zinc-200 hover:text-[#e6b85c] font-mono text-[11px] transition-colors">
+            <a href="https://youtu.be/oLvQK5gDTlg" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#f5b942]/20 border border-white/15 hover:border-[#f5b942]/45 text-zinc-200 hover:text-[#f5b942] font-mono text-[11px] transition-colors">
               Ver en YouTube ↗
             </a>
           </div>
@@ -573,10 +587,10 @@
           </div>
           <div class="p-4 flex items-center justify-between gap-3 relative z-10">
             <div>
-              <span class="font-mono text-[10px] text-[#e6b85c] uppercase">AFRO HOUSE</span>
+              <span class="font-mono text-[10px] text-[#f5b942] uppercase">AFRO HOUSE</span>
               <h3 class="font-display font-bold text-sm sm:text-base text-white mt-0.5">Sesión Afro House Agosto 2025</h3>
             </div>
-            <a href="https://youtu.be/tNLwalT01k0" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#e6b85c]/20 border border-white/15 hover:border-[#e6b85c]/45 text-zinc-200 hover:text-[#e6b85c] font-mono text-[11px] transition-colors">
+            <a href="https://youtu.be/tNLwalT01k0" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#f5b942]/20 border border-white/15 hover:border-[#f5b942]/45 text-zinc-200 hover:text-[#f5b942] font-mono text-[11px] transition-colors">
               Ver en YouTube ↗
             </a>
           </div>
@@ -597,10 +611,10 @@
           </div>
           <div class="p-4 flex items-center justify-between gap-3 relative z-10">
             <div>
-              <span class="font-mono text-[10px] text-[#e6b85c] uppercase">TECH HOUSE / ENERGY</span>
+              <span class="font-mono text-[10px] text-[#f5b942] uppercase">TECH HOUSE / ENERGY</span>
               <h3 class="font-display font-bold text-sm sm:text-base text-white mt-0.5">AVANA33 · SESIÓN DJ AVANZADO</h3>
             </div>
-            <a href="https://youtu.be/2CR2dSJagwc" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#e6b85c]/20 border border-white/15 hover:border-[#e6b85c]/45 text-zinc-200 hover:text-[#e6b85c] font-mono text-[11px] transition-colors">
+            <a href="https://youtu.be/2CR2dSJagwc" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#f5b942]/20 border border-white/15 hover:border-[#f5b942]/45 text-zinc-200 hover:text-[#f5b942] font-mono text-[11px] transition-colors">
               Ver en YouTube ↗
             </a>
           </div>
@@ -624,7 +638,7 @@
               <span class="font-mono text-[10px] text-purple-300 uppercase">TRANCE / VOCAL</span>
               <h3 class="font-display font-bold text-sm sm:text-base text-white mt-0.5">AVANA · SESIÓN FINAL CURSO DJ INICIAL</h3>
             </div>
-            <a href="https://youtu.be/Cm5F1pIBJqo" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#e6b85c]/20 border border-white/15 hover:border-[#e6b85c]/45 text-zinc-200 hover:text-[#e6b85c] font-mono text-[11px] transition-colors">
+            <a href="https://youtu.be/Cm5F1pIBJqo" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#f5b942]/20 border border-white/15 hover:border-[#f5b942]/45 text-zinc-200 hover:text-[#f5b942] font-mono text-[11px] transition-colors">
               Ver en YouTube ↗
             </a>
           </div>
@@ -635,60 +649,73 @@
   </section>
 
   <!-- =========================================================
-       5. FORMACIÓN OFICIAL & CERTIFICACIONES (#certificaciones — 97 HORAS)
+       6. CERTIFICACIONES OFICIALES (#certificaciones — 97 HORAS ACADEMIA FONICA)
   ========================================================== -->
   <section id="certificaciones" class="reveal-section relative z-10 py-14 sm:py-20 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div class="max-w-2xl">
-          <span class="font-mono text-[11px] tracking-[0.22em] text-[#e6b85c] uppercase">FORMACIÓN OFICIAL · 97 HORAS ACREDITADAS</span>
+          <span class="font-mono text-[11px] tracking-[0.22em] text-[#f5b942] uppercase">FORMACIÓN OFICIAL · 97 HORAS ACREDITADAS</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
-            Certificaciones Oficiales · Academia FONICA
+            Certificaciones Oficiales · 97 Horas Academia FONICA
           </h2>
           <p class="text-zinc-400 text-xs sm:text-sm mt-1.5">
-            Titulación expedida a <strong class="text-zinc-200">Manuel Vargas Pattison</strong> en Granada · <strong class="text-zinc-200">Denon DJ Official Training Center</strong> &amp; <strong class="text-zinc-200">NI Education Partner</strong>.
+            Titulación expedida a <strong class="text-zinc-200">Manuel Vargas Pattison</strong> en Granada · <strong class="text-zinc-200">Denon DJ Official Training Center</strong> &amp; <strong class="text-zinc-200">NI Education Partner</strong>. Haz clic en cualquier diploma para ampliarlo.
           </p>
         </div>
 
         <button id="copy-cert-url-btn" type="button" class="self-start md:self-end px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-zinc-200 flex items-center gap-2 transition-all">
-          <svg class="w-3.5 h-3.5 text-[#e6b85c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-          <span id="copy-cert-label">Copiar enlace LinkedIn</span>
+          <svg class="w-3.5 h-3.5 text-[#f5b942]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span id="copy-cert-label">Copiar enlace #certificaciones (LinkedIn)</span>
         </button>
       </div>
 
-      <!-- 3 Tarjetas de Certificados Originales con Visor Ampliado -->
+      <!-- 3 Tarjetas Interactivas con Efecto Relieve 3D y Visor Lightbox -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
-        <!-- Certificado 1: DJ Inicial (36h) -->
+        <!-- Certificado 1: DJ Inicial (36 horas · 4 Septiembre 2025) -->
         <div class="tilt-card group rounded-2xl bg-panel/90 border border-white/10 p-4 flex flex-col justify-between">
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="px-2 py-0.5 rounded bg-[#e6b85c]/15 text-[#e6b85c] font-mono text-[10px] font-bold">DEEJAY INICIAL · 36H</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5b942]/15 text-[#f5b942] font-mono text-[10px] font-bold">DEEJAY INICIAL · 36H</span>
               <span class="font-mono text-[10px] text-zinc-400">4 Sept. 2025</span>
             </div>
 
             <div onclick="openCertModal('dji')" class="cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center">
               <img
                 src="photo_2026-12-09_19-24-34.jpg"
-                alt="Certificado Curso de DJ Inicial - Manuel Vargas Pattison"
+                alt="Certificado Curso de DJ Inicial (36h) - Manuel Vargas Pattison"
                 class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                onerror="this.parentElement.classList.remove('bg-white'); this.parentElement.classList.add('bg-[#0d0e15]'); this.parentElement.innerHTML='<div class=\'p-4 text-center space-y-1.5 border border-[#e6b85c]/30 m-2 rounded-lg w-full\'><span class=\'inline-block px-2 py-0.5 rounded bg-[#e6b85c]/20 text-[#e6b85c] font-mono text-[10px] font-bold\'>ACADEMIA FONICA · DJI</span><span class=\'block font-display font-bold text-sm text-white\'>Curso de DJ Inicial (36h)</span><span class=\'block font-mono text-[11px] text-zinc-300\'>Manuel Vargas Pattison</span><span class=\'block font-mono text-[10px] text-zinc-500\'>Granada · 4 Septiembre 2025</span></div>';"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
+              <!-- Fallback SVG fiel del diploma DJI -->
+              <svg viewBox="0 0 400 300" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diploma Curso de DJ Inicial">
+                <rect width="400" height="300" fill="#faf8f5"/>
+                <rect x="14" y="14" width="372" height="272" fill="none" stroke="#d97706" stroke-width="4"/>
+                <text x="200" y="46" text-anchor="middle" fill="#18181b" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="16">ACADEMIA FONICA</text>
+                <text x="200" y="84" text-anchor="middle" fill="#b45309" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="24" letter-spacing="2">CERTIFICADO</text>
+                <text x="200" y="118" text-anchor="middle" fill="#18181b" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="17">Manuel Vargas Pattison</text>
+                <text x="200" y="146" text-anchor="middle" fill="#52525b" font-family="Inter, sans-serif" font-size="10.5">Duración: 36 horas · Granada, 4 Septiembre 2025</text>
+                <text x="200" y="178" text-anchor="middle" fill="#18181b" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="15">Curso de DJ Inicial</text>
+                <circle cx="66" cy="222" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                <text x="66" y="226" text-anchor="middle" fill="#b45309" font-family="monospace" font-weight="bold" font-size="12">DJI</text>
+                <text x="200" y="230" text-anchor="middle" fill="#27272a" font-family="monospace" font-weight="bold" font-size="9.5">DENON DJ · NI EDUCATION PARTNER</text>
+              </svg>
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
-                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#e6b85c]/40">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#f5b942]/40">
                   Ampliar diploma
                 </span>
               </div>
             </div>
 
-            <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Inicial (36h)</h3>
+            <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Inicial (36 horas)</h3>
             <p class="text-zinc-400 text-xs mt-1 leading-relaxed">
-              Fundamentos de mezcla, estructura rítmica, ganancia y control de cabina.
+              4 Septiembre 2025 · Denon DJ Official Training Center &amp; NI Education Partner.
             </p>
           </div>
         </div>
 
-        <!-- Certificado 2: DJ Avanzado (36h) -->
+        <!-- Certificado 2: DJ Avanzado (36 horas · 27 Noviembre 2025) -->
         <div class="tilt-card group rounded-2xl bg-panel/90 border border-white/10 p-4 flex flex-col justify-between">
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -699,10 +726,23 @@
             <div onclick="openCertModal('dja')" class="cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center">
               <img
                 src="photo_2026-12-09_19-24-23.jpg"
-                alt="Certificado Curso de DJ Avanzado - Manuel Vargas Pattison"
+                alt="Certificado Curso de DJ Avanzado (36h) - Manuel Vargas Pattison"
                 class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                onerror="this.parentElement.classList.remove('bg-white'); this.parentElement.classList.add('bg-[#0d0e15]'); this.parentElement.innerHTML='<div class=\'p-4 text-center space-y-1.5 border border-[#8b5cf6]/30 m-2 rounded-lg w-full\'><span class=\'inline-block px-2 py-0.5 rounded bg-[#8b5cf6]/20 text-purple-300 font-mono text-[10px] font-bold\'>ACADEMIA FONICA · DJA</span><span class=\'block font-display font-bold text-sm text-white\'>Curso de DJ Avanzado (36h)</span><span class=\'block font-mono text-[11px] text-zinc-300\'>Manuel Vargas Pattison</span><span class=\'block font-mono text-[10px] text-zinc-500\'>Granada · 27 Noviembre 2025</span></div>';"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
+              <!-- Fallback SVG fiel del diploma DJA -->
+              <svg viewBox="0 0 400 300" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diploma Curso de DJ Avanzado">
+                <rect width="400" height="300" fill="#f8fafc"/>
+                <rect x="14" y="14" width="372" height="272" fill="none" stroke="#334155" stroke-width="4"/>
+                <text x="200" y="46" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="16">ACADEMIA FONICA</text>
+                <text x="200" y="84" text-anchor="middle" fill="#1e293b" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="24" letter-spacing="2">CERTIFICADO</text>
+                <text x="200" y="118" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="17">Manuel Vargas Pattison</text>
+                <text x="200" y="146" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Duración: 36 horas · Granada, 27 Noviembre 2025</text>
+                <text x="200" y="178" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="15">Curso de DJ Avanzado</text>
+                <circle cx="66" cy="222" r="22" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+                <text x="66" y="226" text-anchor="middle" fill="#1e293b" font-family="monospace" font-weight="bold" font-size="12">DJA</text>
+                <text x="200" y="230" text-anchor="middle" fill="#27272a" font-family="monospace" font-weight="bold" font-size="9.5">DENON DJ · NI EDUCATION PARTNER</text>
+              </svg>
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#8b5cf6]/40">
                   Ampliar diploma
@@ -710,38 +750,51 @@
               </div>
             </div>
 
-            <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Avanzado (36h)</h3>
+            <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Avanzado (36 horas)</h3>
             <p class="text-zinc-400 text-xs mt-1 leading-relaxed">
-              Mezcla armónica, efectos creativos, loops complejos y gestión en rekordbox.
+              27 Noviembre 2025 · Denon DJ Official Training Center &amp; NI Education Partner.
             </p>
           </div>
         </div>
 
-        <!-- Certificado 3: DJ Experto (25h) -->
+        <!-- Certificado 3: DJ Experto (25 horas · 5 Marzo 2026) -->
         <div class="tilt-card group rounded-2xl bg-panel/90 border border-white/10 p-4 flex flex-col justify-between">
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="px-2 py-0.5 rounded bg-[#e6b85c]/15 text-[#e6b85c] font-mono text-[10px] font-bold">DEEJAY EXPERTO · 25H</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5b942]/15 text-[#f5b942] font-mono text-[10px] font-bold">DEEJAY EXPERTO · 25H</span>
               <span class="font-mono text-[10px] text-zinc-400">5 Mar. 2026</span>
             </div>
 
             <div onclick="openCertModal('dje')" class="cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center">
               <img
                 src="photo_2026-12-09_19-24-05.jpg"
-                alt="Certificado Curso de DJ Experto - Manuel Vargas Pattison"
+                alt="Certificado Curso de DJ Experto (25h) - Manuel Vargas Pattison"
                 class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                onerror="this.parentElement.classList.remove('bg-white'); this.parentElement.classList.add('bg-[#0d0e15]'); this.parentElement.innerHTML='<div class=\'p-4 text-center space-y-1.5 border border-[#e6b85c]/30 m-2 rounded-lg w-full\'><span class=\'inline-block px-2 py-0.5 rounded bg-[#e6b85c]/20 text-[#e6b85c] font-mono text-[10px] font-bold\'>ACADEMIA FONICA · DJE</span><span class=\'block font-display font-bold text-sm text-white\'>Curso de DJ Experto (25h)</span><span class=\'block font-mono text-[11px] text-zinc-300\'>Manuel Vargas Pattison</span><span class=\'block font-mono text-[10px] text-zinc-500\'>Granada · 5 Marzo 2026</span></div>';"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
+              <!-- Fallback SVG fiel del diploma DJE -->
+              <svg viewBox="0 0 400 300" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diploma Curso de DJ Experto">
+                <rect width="400" height="300" fill="#f8fafc"/>
+                <rect x="14" y="14" width="372" height="272" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+                <text x="200" y="46" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="16">ACADEMIA FONICA</text>
+                <text x="200" y="84" text-anchor="middle" fill="#1e3a8a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="24" letter-spacing="2">CERTIFICADO</text>
+                <text x="200" y="118" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="17">Manuel Vargas Pattison</text>
+                <text x="200" y="146" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Duración: 25 horas · Granada, 5 Marzo 2026</text>
+                <text x="200" y="178" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="15">Curso de DJ Experto</text>
+                <circle cx="66" cy="222" r="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/>
+                <text x="66" y="226" text-anchor="middle" fill="#1e3a8a" font-family="monospace" font-weight="bold" font-size="12">DJE</text>
+                <text x="200" y="230" text-anchor="middle" fill="#27272a" font-family="monospace" font-weight="bold" font-size="9.5">DENON DJ · NI EDUCATION PARTNER</text>
+              </svg>
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
-                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#e6b85c]/40">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#f5b942]/40">
                   Ampliar diploma
                 </span>
               </div>
             </div>
 
-            <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Experto (25h)</h3>
+            <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Experto (25 horas)</h3>
             <p class="text-zinc-400 text-xs mt-1 leading-relaxed">
-              Mezcla multipista a 3–4 decks, flujos modulares y rendimiento en directo.
+              5 Marzo 2026 · Denon DJ Official Training Center &amp; NI Education Partner.
             </p>
           </div>
         </div>
@@ -751,54 +804,63 @@
   </section>
 
   <!-- =========================================================
-       6. REDES & COMUNIDAD (#redes)
+       7. REDES SOCIALES & ESCAPARATE (#redes)
   ========================================================== -->
   <section id="redes" class="reveal-section relative z-10 py-12 sm:py-16 border-t border-white/10 bg-surface/40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-6">
-        <span class="font-mono text-[11px] tracking-[0.22em] text-purple-300 uppercase">CONEXIÓN DIRECTA</span>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
-          Redes &amp; Comunidad
-        </h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-[11px] tracking-[0.22em] text-purple-300 uppercase">CONEXIÓN DIRECTA</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+            Redes Sociales &amp; Escaparate
+          </h2>
+        </div>
+
+        <!-- Referencia al Logotipo Oficial para Prensa/Promotores -->
+        <a href="photo_2026-12-09_19-27-19.jpg" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-black/70 hover:bg-black border border-white/15 hover:border-[#f5b942]/45 transition-colors">
+          <img src="photo_2026-12-09_19-27-19.jpg" alt="Logotipo Oficial AVANA 33" class="h-5 w-auto rounded" onerror="this.style.display='none'"/>
+          <span class="font-mono text-[11px] text-zinc-300">Logotipo Oficial Press Kit ↗</span>
+        </a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="https://www.instagram.com/avana33.es?evlk=MTVjZmVmNW95NHVzbg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.instagram.com/avana33.es" target="_blank" rel="noopener noreferrer"
            class="tilt-card p-5 rounded-2xl bg-panel/90 border border-white/10 flex items-center justify-between group">
           <div class="relative z-10">
-            <span class="font-mono text-[10px] text-[#e6b85c] uppercase">INSTAGRAM OFICIAL</span>
+            <span class="font-mono text-[10px] text-[#f5b942] uppercase">INSTAGRAM OFICIAL</span>
             <h3 class="font-display font-bold text-base text-white mt-0.5">@avana33.es</h3>
             <p class="text-zinc-400 text-xs mt-1">Clips, fechas y cabina</p>
           </div>
-          <span class="relative z-10 text-zinc-400 group-hover:text-[#e6b85c] font-mono text-sm transition-colors">↗</span>
+          <span class="relative z-10 text-zinc-400 group-hover:text-[#f5b942] font-mono text-sm transition-colors">↗</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@avana33_" target="_blank" rel="noopener noreferrer"
+           class="tilt-card p-5 rounded-2xl bg-panel/90 border border-white/10 flex items-center justify-between group">
+          <div class="relative z-10">
+            <span class="font-mono text-[10px] text-purple-300 uppercase">TIKTOK</span>
+            <h3 class="font-display font-bold text-base text-white mt-0.5">@avana33_</h3>
+            <p class="text-zinc-400 text-xs mt-1">Transiciones y momentos en vivo</p>
+          </div>
+          <span class="relative z-10 text-zinc-400 group-hover:text-purple-300 font-mono text-sm transition-colors">↗</span>
         </a>
 
         <a href="https://www.youtube.com/@AVANA33-life" target="_blank" rel="noopener noreferrer"
            class="tilt-card p-5 rounded-2xl bg-panel/90 border border-white/10 flex items-center justify-between group">
           <div class="relative z-10">
-            <span class="font-mono text-[10px] text-purple-300 uppercase">YOUTUBE CHANNEL</span>
+            <span class="font-mono text-[10px] text-[#f5b942] uppercase">YOUTUBE CHANNEL</span>
             <h3 class="font-display font-bold text-base text-white mt-0.5">@AVANA33-life</h3>
             <p class="text-zinc-400 text-xs mt-1">Sesiones completas en vídeo</p>
           </div>
-          <span class="relative z-10 text-zinc-400 group-hover:text-purple-300 font-mono text-sm transition-colors">↗</span>
+          <span class="relative z-10 text-zinc-400 group-hover:text-[#f5b942] font-mono text-sm transition-colors">↗</span>
         </a>
 
         <a href="https://soundcloud.com/avana33" target="_blank" rel="noopener noreferrer"
            class="tilt-card p-5 rounded-2xl bg-panel/90 border border-white/10 flex items-center justify-between group">
           <div class="relative z-10">
-            <span class="font-mono text-[10px] text-[#e6b85c] uppercase">SOUNDCLOUD</span>
+            <span class="font-mono text-[10px] text-purple-300 uppercase">SOUNDCLOUD</span>
             <h3 class="font-display font-bold text-base text-white mt-0.5">soundcloud.com/avana33</h3>
             <p class="text-zinc-400 text-xs mt-1">Sets en streaming de alta calidad</p>
-          </div>
-          <span class="relative z-10 text-zinc-400 group-hover:text-[#e6b85c] font-mono text-sm transition-colors">↗</span>
-        </a>
-
-        <a href="https://www.tiktok.com/@AVANA33_" target="_blank" rel="noopener noreferrer"
-           class="tilt-card p-5 rounded-2xl bg-panel/90 border border-white/10 flex items-center justify-between group">
-          <div class="relative z-10">
-            <span class="font-mono text-[10px] text-purple-300 uppercase">TIKTOK</span>
-            <h3 class="font-display font-bold text-base text-white mt-0.5">@AVANA33_</h3>
-            <p class="text-zinc-400 text-xs mt-1">Transiciones y momentos en vivo</p>
           </div>
           <span class="relative z-10 text-zinc-400 group-hover:text-purple-300 font-mono text-sm transition-colors">↗</span>
         </a>
@@ -807,7 +869,7 @@
   </section>
 
   <!-- =========================================================
-       7. BOOKING & CONTRATACIÓN AUTOMÁTICA (#booking)
+       8. BOOKING & CONTRATACIÓN AUTOMÁTICA (#booking)
   ========================================================== -->
   <section id="booking" class="reveal-section relative z-10 py-14 sm:py-20 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -815,19 +877,19 @@
 
         <!-- Columna Info Contacto -->
         <div class="lg:col-span-5 space-y-4">
-          <span class="font-mono text-[11px] tracking-[0.22em] text-[#e6b85c] uppercase">BOOKING &amp; CONTRATACIÓN</span>
+          <span class="font-mono text-[11px] tracking-[0.22em] text-[#f5b942] uppercase">BOOKING &amp; CONTRATACIÓN</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
-            Reserva de Fechas &amp; Eventos
+            Booking &amp; Contratación
           </h2>
           <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
-            Disponible para clubes, festivales, terrazas y eventos privados en Granada, Andalucía y desplazamientos nacionales. Opción de actuar con cabina propia (<strong class="text-white">Denon DJ Prime 4+</strong>) o equipamiento estándar de sala.
+            Disponible para clubes, festivales, terrazas y eventos privados en Granada, Andalucía y desplazamientos nacionales. Posibilidad de actuar con cabina propia (<strong class="text-white">Denon DJ Prime 4+</strong>) o rider estándar de sala.
           </p>
 
           <div class="tilt-card p-4 rounded-2xl bg-panel/90 border border-white/10 space-y-3">
             <div class="relative z-10 flex items-center justify-between gap-2">
               <div>
                 <span class="block font-mono text-[10px] text-zinc-400 uppercase">EMAIL OFICIAL DE BOOKING</span>
-                <span class="font-mono text-xs sm:text-sm text-[#e6b85c] font-semibold">info.avana33@gmail.com</span>
+                <span class="font-mono text-xs sm:text-sm text-[#f5b942] font-semibold">info.avana33@gmail.com</span>
               </div>
               <button id="copy-email-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-[11px] text-zinc-200 transition-colors">
                 <span id="copy-email-label">Copiar</span>
@@ -835,8 +897,8 @@
             </div>
             <div class="relative z-10">
               <a href="mailto:info.avana33@gmail.com?subject=%5BBOOKING%20AVANA%2033%5D%20Consulta%20de%20disponibilidad"
-                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#e6b85c]/15 hover:bg-[#e6b85c]/25 border border-[#e6b85c]/35 text-[#e6b85c] font-mono text-[11px] transition-colors">
-                Abrir app de correo ↗
+                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f5b942]/15 hover:bg-[#f5b942]/25 border border-[#f5b942]/35 text-[#f5b942] font-mono text-[11px] transition-colors">
+                Enviar por app de correo (info.avana33@gmail.com) ↗
               </a>
             </div>
           </div>
@@ -849,51 +911,51 @@
               <div>
                 <label for="bk-name" class="block font-mono text-[11px] text-zinc-300 mb-1">Nombre / Promotora *</label>
                 <input id="bk-name" name="name" type="text" required placeholder="Ej. Club / Promotor"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e6b85c]" />
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#f5b942]" />
               </div>
               <div>
-                <label for="bk-email" class="block font-mono text-[11px] text-zinc-300 mb-1">Email de contacto *</label>
+                <label for="bk-email" class="block font-mono text-[11px] text-zinc-300 mb-1">Email *</label>
                 <input id="bk-email" name="email" type="email" required placeholder="promotor@ejemplo.com"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e6b85c]" />
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#f5b942]" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div>
-                <label for="bk-type" class="block font-mono text-[11px] text-zinc-300 mb-1">Tipo de Evento *</label>
+                <label for="bk-date" class="block font-mono text-[11px] text-zinc-300 mb-1">Fecha del evento *</label>
+                <input id="bk-date" name="date" type="date" required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#f5b942]" />
+              </div>
+              <div>
+                <label for="bk-type" class="block font-mono text-[11px] text-zinc-300 mb-1">Tipo de evento *</label>
                 <select id="bk-type" name="event_type"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#e6b85c]">
-                  <option value="Club / Discoteca">Club / Discoteca</option>
-                  <option value="Festival / Showcase">Festival / Showcase</option>
-                  <option value="Terraza / Sunset Session">Terraza / Sunset</option>
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#f5b942]">
+                  <option value="Club">Club</option>
+                  <option value="Festival">Festival</option>
+                  <option value="Terraza / Sunset">Terraza / Sunset</option>
                   <option value="Evento Privado">Evento Privado</option>
                 </select>
               </div>
               <div>
-                <label for="bk-date" class="block font-mono text-[11px] text-zinc-300 mb-1">Fecha *</label>
-                <input id="bk-date" name="date" type="date" required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#e6b85c]" />
-              </div>
-              <div>
-                <label for="bk-location" class="block font-mono text-[11px] text-zinc-300 mb-1">Ciudad / Sala *</label>
+                <label for="bk-location" class="block font-mono text-[11px] text-zinc-300 mb-1">Ubicación *</label>
                 <input id="bk-location" name="location" type="text" required placeholder="Granada / Sala..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e6b85c]" />
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#f5b942]" />
               </div>
             </div>
 
             <div>
-              <label for="bk-message" class="block font-mono text-[11px] text-zinc-300 mb-1">Mensaje / Requisitos técnicos *</label>
+              <label for="bk-message" class="block font-mono text-[11px] text-zinc-300 mb-1">Mensaje *</label>
               <textarea id="bk-message" name="message" rows="3" required placeholder="Indica horario estimado, enfoque musical y si requieres cabina propia Denon Prime 4+..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e6b85c]"></textarea>
+                class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#f5b942]"></textarea>
             </div>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
-              <button id="booking-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#e6b85c] to-amber-500 hover:brightness-110 text-black font-display font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-[#e6b85c]/20 transition-all">
+              <button id="booking-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f5b942] to-amber-500 hover:brightness-110 text-black font-display font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-[#f5b942]/20 transition-all">
                 <span id="booking-btn-text">Enviar solicitud de Booking</span>
               </button>
               <a href="mailto:info.avana33@gmail.com?subject=%5BBOOKING%20AVANA%2033%5D%20Solicitud%20de%20contrataci%C3%B3n"
                  class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center text-[11px] font-mono text-zinc-300 transition-colors">
-                Envío directo por correo ↗
+                Enviar por app de correo (info.avana33@gmail.com) ↗
               </a>
             </div>
 
@@ -907,7 +969,7 @@
   </section>
 
   <!-- =========================================================
-       8. PIE DE PÁGINA COMPACTO
+       9. PIE DE PÁGINA COMPACTO
   ========================================================== -->
   <footer class="relative z-10 border-t border-white/10 bg-black/90 py-7">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
@@ -918,26 +980,26 @@
           <path d="M78 38L92 8L106 38" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M114 38V8L142 38V8" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M150 38L164 8L178 38" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="184" y="21" fill="#e6b85c" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16">33</text>
+          <text x="184" y="21" fill="#f5b942" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16">33</text>
         </svg>
         <span>•</span>
         <span>Manuel Vargas Pattison · Granada, España</span>
       </div>
       <div class="flex items-center gap-4 font-mono">
-        <a href="mailto:info.avana33@gmail.com" class="hover:text-[#e6b85c] transition-colors">info.avana33@gmail.com</a>
+        <a href="mailto:info.avana33@gmail.com" class="hover:text-[#f5b942] transition-colors">info.avana33@gmail.com</a>
         <a href="#certificaciones" class="hover:text-purple-300 transition-colors">#certificaciones</a>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       9. MODAL LIGHTBOX PARA CERTIFICADOS ORIGINALES
+       10. MODAL LIGHTBOX PARA CERTIFICADOS ORIGINALES
   ========================================================== -->
   <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-lg p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true">
     <div class="max-w-3xl w-full rounded-2xl bg-[#0f1017] border border-white/20 p-4 sm:p-5 shadow-2xl space-y-3 relative">
       <div class="flex items-center justify-between gap-4">
         <div>
-          <span id="modal-cert-badge" class="px-2 py-0.5 rounded bg-[#e6b85c]/15 text-[#e6b85c] font-mono text-[11px] font-bold">CERTIFICADO OFICIAL</span>
+          <span id="modal-cert-badge" class="px-2 py-0.5 rounded bg-[#f5b942]/15 text-[#f5b942] font-mono text-[11px] font-bold">CERTIFICADO OFICIAL</span>
           <h3 id="modal-cert-title" class="font-display font-bold text-lg text-white mt-1">Curso de DJ</h3>
         </div>
         <button id="close-cert-modal" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Cerrar visor">
@@ -955,10 +1017,10 @@
   </div>
 
   <!-- =========================================================
-       10. SCRIPTS: PARTÍCULAS MÍSTICAS, RELIEVE 3D, LIGHTBOX Y BOOKING
+       11. SCRIPTS: PARTÍCULAS MÍSTICAS, RELIEVE 3D, LIGHTBOX Y BOOKING
   ========================================================== -->
   <script>
-    // 1. Sistema de Partículas Místicas en Canvas (Polvo estelar dorado y violeta)
+    // 1. Sistema de Partículas Místicas en Canvas (Polvo estelar dorado #f5b942 y violeta #8b5cf6)
     (function initMysticParticles() {
       const canvas = document.getElementById('mystic-particles');
       if (!canvas) return;
@@ -977,7 +1039,7 @@
         height = canvas.height = window.innerHeight;
       }, { passive: true });
 
-      const particleCount = Math.min(55, Math.floor((width * height) / 24000));
+      const particleCount = Math.min(58, Math.floor((width * height) / 22000));
       const particles = Array.from({ length: particleCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -997,7 +1059,7 @@
           p.y += p.vy;
           p.x += p.vx + Math.sin(p.phase) * 0.12;
 
-          // Interacción magnética sutil con el cursor
+          // Interacción suave con el cursor
           const dx = mouse.x - p.x;
           const dy = mouse.y - p.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
@@ -1013,14 +1075,14 @@
           if (p.x < -10) p.x = width + 10;
           if (p.x > width + 10) p.x = -10;
 
-          const alpha = 0.28 + 0.32 * Math.sin(p.phase);
+          const alpha = 0.28 + 0.34 * Math.sin(p.phase);
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.isGold
-            ? `rgba(230, 184, 92, ${alpha.toFixed(2)})`
+            ? `rgba(245, 185, 66, ${alpha.toFixed(2)})`
             : `rgba(139, 92, 246, ${alpha.toFixed(2)})`;
           ctx.shadowBlur = 8;
-          ctx.shadowColor = p.isGold ? 'rgba(230, 184, 92, 0.55)' : 'rgba(139, 92, 246, 0.55)';
+          ctx.shadowColor = p.isGold ? 'rgba(245, 185, 66, 0.55)' : 'rgba(139, 92, 246, 0.55)';
           ctx.fill();
         }
         ctx.shadowBlur = 0;
@@ -1089,7 +1151,7 @@
     if (copyCertBtn) {
       copyCertBtn.addEventListener('click', () => {
         const baseUrl = window.location.href.split('#')[0];
-        copyTextToClipboard(`${baseUrl}#certificaciones`, copyCertLabel, '¡Enlace copiado!', 'Copiar enlace LinkedIn');
+        copyTextToClipboard(`${baseUrl}#certificaciones`, copyCertLabel, '¡Enlace copiado!', 'Copiar enlace #certificaciones (LinkedIn)');
       });
     }
 
@@ -1101,25 +1163,28 @@
       });
     }
 
-    // 6. Visor Lightbox de Certificados Originales
+    // 6. Visor Lightbox de Certificados Originales con Fallback SVG fiel
     const certData = {
       dji: {
         badge: 'NIVEL 1 · DEEJAY INICIAL (DJI)',
         title: 'Curso de DJ Inicial — 36 Horas',
-        meta: 'Expedido en Granada, a 4 de Septiembre de 2025 · Academia FONICA',
-        imgSrc: 'photo_2026-12-09_19-24-34.jpg'
+        meta: 'Expedido en Granada, a 4 de Septiembre de 2025 · Academia FONICA · Denon DJ / NI Education Partner',
+        imgSrc: 'photo_2026-12-09_19-24-34.jpg',
+        accent: '#d97706'
       },
       dja: {
         badge: 'NIVEL 2 · DEEJAY AVANZADO (DJA)',
         title: 'Curso de DJ Avanzado — 36 Horas',
-        meta: 'Expedido en Granada, a 27 de Noviembre de 2025 · Academia FONICA',
-        imgSrc: 'photo_2026-12-09_19-24-23.jpg'
+        meta: 'Expedido en Granada, a 27 de Noviembre de 2025 · Academia FONICA · Denon DJ / NI Education Partner',
+        imgSrc: 'photo_2026-12-09_19-24-23.jpg',
+        accent: '#334155'
       },
       dje: {
         badge: 'NIVEL 3 · DEEJAY EXPERTO (DJE)',
         title: 'Curso de DJ Experto — 25 Horas',
-        meta: 'Expedido en Granada, a 5 de Marzo de 2026 · Academia FONICA',
-        imgSrc: 'photo_2026-12-09_19-24-05.jpg'
+        meta: 'Expedido en Granada, a 5 de Marzo de 2026 · Academia FONICA · Denon DJ / NI Education Partner',
+        imgSrc: 'photo_2026-12-09_19-24-05.jpg',
+        accent: '#1e3a8a'
       }
     };
 
@@ -1139,7 +1204,15 @@
 
       modalCertBody.innerHTML = `
         <img src="${item.imgSrc}" alt="${item.title}" class="w-full max-h-[72vh] object-contain mx-auto"
-          onerror="this.parentElement.classList.remove('bg-white'); this.parentElement.classList.add('bg-[#0d0e15]', 'p-8'); this.parentElement.innerHTML='<div class=\'text-center space-y-2\'><p class=\'font-display font-bold text-base text-[#e6b85c]\'>${item.title}</p><p class=\'text-xs font-mono text-zinc-300\'>${item.meta}</p><p class=\'text-[11px] font-mono text-zinc-500 pt-1\'>Archivo original: ${item.imgSrc}</p></div>';" />
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <div class="hidden w-full p-6 sm:p-10 bg-[#faf8f5] text-zinc-900 text-center space-y-3 border-4" style="border-color: ${item.accent}">
+          <p class="font-display font-bold text-lg tracking-wider text-zinc-900">ACADEMIA FONICA PRODUCCIÓN MUSICAL Y DJ</p>
+          <p class="font-display font-bold text-2xl sm:text-3xl tracking-widest" style="color: ${item.accent}">CERTIFICADO OFICIAL</p>
+          <p class="font-display font-bold text-xl text-zinc-900">Manuel Vargas Pattison</p>
+          <p class="text-sm font-semibold text-zinc-800">${item.title}</p>
+          <p class="text-xs text-zinc-600">${item.meta}</p>
+          <p class="text-[11px] font-mono text-zinc-500 pt-2">Archivo original vinculado: ${item.imgSrc}</p>
+        </div>
       `;
 
       certModal.classList.remove('hidden');
@@ -1180,9 +1253,9 @@
         Nombre_Promotora: name,
         Email_Contacto: email,
         Tipo_Evento: eventType,
-        Fecha_Estimada: date,
-        Ciudad_Sala: location,
-        Mensaje_Requisitos: message
+        Fecha_Evento: date,
+        Ubicacion: location,
+        Mensaje: message
       };
 
       try {
@@ -1200,7 +1273,7 @@
         if (response.ok && (result.success === 'true' || result.success === true)) {
           bookingFeedback.className = 'p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-200 space-y-1';
           bookingFeedback.innerHTML = `
-            <p class="font-display font-bold text-xs sm:text-sm text-emerald-300">¡Solicitud enviada a info.avana33@gmail.com!</p>
+            <p class="font-display font-bold text-xs sm:text-sm text-emerald-300">¡Solicitud enviada automáticamente a info.avana33@gmail.com!</p>
             <p class="text-xs text-zinc-300">Hemos registrado tu consulta para <strong>${eventType}</strong> en <strong>${location}</strong> (${date}).</p>
           `;
           bookingForm.reset();
@@ -1209,15 +1282,15 @@
         }
       } catch (err) {
         const mailtoBody = encodeURIComponent(
-          `Nombre / Promotora: ${name}\nEmail: ${email}\nTipo de Evento: ${eventType}\nFecha: ${date}\nCiudad / Sala: ${location}\n\nMensaje / Requisitos:\n${message}`
+          `Nombre / Promotora: ${name}\nEmail: ${email}\nTipo de Evento: ${eventType}\nFecha del evento: ${date}\nUbicación: ${location}\n\nMensaje:\n${message}`
         );
-        bookingFeedback.className = 'p-3.5 rounded-xl bg-[#e6b85c]/10 border border-[#e6b85c]/35 text-amber-200 space-y-2';
+        bookingFeedback.className = 'p-3.5 rounded-xl bg-[#f5b942]/10 border border-[#f5b942]/35 text-amber-200 space-y-2';
         bookingFeedback.innerHTML = `
-          <p class="font-display font-bold text-xs text-[#e6b85c]">Envío directo alternativo disponible</p>
-          <p class="text-xs text-zinc-300">Pulsa el botón para abrir tu cliente de correo con todos los datos rellenos hacia <strong>info.avana33@gmail.com</strong>:</p>
+          <p class="font-display font-bold text-xs text-[#f5b942]">Envío directo alternativo disponible</p>
+          <p class="text-xs text-zinc-300">Pulsa el botón para abrir tu aplicación de correo con todos los datos listos hacia <strong>info.avana33@gmail.com</strong>:</p>
           <a href="mailto:info.avana33@gmail.com?subject=${encodeURIComponent('[BOOKING AVANA 33] ' + eventType + ' - ' + location)}&body=${mailtoBody}"
-             class="inline-block px-3.5 py-1.5 rounded-lg bg-[#e6b85c] text-black font-display font-bold text-xs">
-            Enviar a info.avana33@gmail.com ↗
+             class="inline-block px-3.5 py-1.5 rounded-lg bg-[#f5b942] text-black font-display font-bold text-xs">
+            Enviar por app de correo (info.avana33@gmail.com) ↗
           </a>
         `;
       } finally {
