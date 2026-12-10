@@ -112,6 +112,10 @@
       0%, 100% { transform: scale(1.04) translateY(0px); }
       50% { transform: scale(1.04) translateY(-6px); }
     }
+    @keyframes portraitFloatMobile {
+      0%, 100% { transform: scale(1.28) translateY(0px); }
+      50% { transform: scale(1.28) translateY(-6px); }
+    }
 
     .sacred-spin-cw {
       animation: slowSpinCW 84s linear infinite;
@@ -123,6 +127,12 @@
     }
     .mystic-float-safe {
       animation: mysticFloatSafe 6.5s ease-in-out infinite;
+    }
+    @media (max-width: 639px) {
+      .portrait-metatron-blend {
+        animation-name: portraitFloatMobile;
+        transform-origin: center 42%;
+      }
     }
 
     /* Tarjetas con relieve 3D interactivo y aura luminosa siguiendo el cursor */
