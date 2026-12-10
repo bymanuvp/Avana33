@@ -11,6 +11,8 @@
   <meta property="og:description" content="Sesiones en directo, equipamiento técnico (Denon Prime 4+, CDJ-3000, Traktor + MODEL 1) y acreditaciones oficiales de Academia FONICA." />
   <meta property="og:type" content="website" />
 
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -147,11 +149,15 @@
 
     /* Aparición progresiva al hacer scroll */
     .reveal-section {
+      opacity: 1;
+      transform: none;
+    }
+    .js .reveal-section {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-section.is-visible {
+    .js .reveal-section.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -246,18 +252,18 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
 
       <!-- Contenedor Apaisado (min-height: 640px) con Retrato Translúcido sobre Cubo de Metatrón -->
-      <div class="hero-studio-merge relative rounded-3xl border border-white/15 shadow-2xl overflow-hidden min-h-[640px] flex items-stretch">
+      <div class="hero-studio-merge relative rounded-3xl border border-white/15 shadow-2xl overflow-hidden min-h-0 lg:min-h-[640px] flex items-stretch">
 
         <!-- Destellos celestiales sutiles -->
         <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#8b5cf6]/18 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#f5b942]/14 blur-3xl"></div>
 
         <!-- Cubo de Metatrón Completo (13 círculos + 78 líneas sagradas) girando detrás del retrato -->
-        <div class="pointer-events-none absolute right-[2%] sm:right-[4%] top-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[560px] sm:h-[560px] flex items-center justify-center opacity-55" aria-hidden="true">
+        <div class="pointer-events-none absolute right-[2%] sm:right-[4%] top-[88%] -translate-y-1/2 sm:top-1/2 w-[480px] h-[480px] sm:w-[560px] sm:h-[560px] flex items-center justify-center opacity-55" aria-hidden="true">
           <svg id="hero-metatron-svg" class="w-full h-full sacred-spin-ccw" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
 
-        <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[640px]">
+        <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-0 lg:min-h-[640px]">
 
           <!-- COLUMNA IZQUIERDA: Etiqueta, Logotipo Geométrico AVANA³³, Bio y Botones -->
           <div class="lg:col-span-7 p-6 sm:p-10 lg:pr-4 flex flex-col justify-center space-y-5">
@@ -312,7 +318,7 @@
           </div>
 
           <!-- COLUMNA DERECHA: Retrato Anclado Arriba (top: 0, scale(1.04)) y Translúcido sobre Metatrón -->
-          <div class="lg:col-span-5 relative flex items-start justify-center lg:justify-end min-h-[480px] lg:min-h-[640px] h-full overflow-hidden">
+          <div class="lg:col-span-5 relative flex items-start justify-center lg:justify-end h-[420px] sm:h-[520px] lg:h-full lg:min-h-[640px] overflow-hidden">
             <img
               src="photo_2026-12-09_19-27-09.jpg"
               alt="AVANA³³ — Manuel Vargas Pattison retrato de estudio con brazos cruzados y gorra"
@@ -649,7 +655,7 @@
               <span class="font-mono text-[10px] text-zinc-400">4 Sept. 2025</span>
             </div>
 
-            <div onclick="openCertModal('dji')" class="cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center">
+            <button type="button" onclick="openCertModal('dji')" class="w-full cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center" aria-label="Ampliar certificado Curso de DJ Inicial">
               <img
                 src="photo_2026-12-09_19-24-34.jpg"
                 alt="Certificado Curso de DJ Inicial (36h) - Manuel Vargas Pattison"
@@ -668,12 +674,12 @@
                 <text x="66" y="226" text-anchor="middle" fill="#b45309" font-family="monospace" font-weight="bold" font-size="12">DJI</text>
                 <text x="200" y="230" text-anchor="middle" fill="#27272a" font-family="monospace" font-weight="bold" font-size="9.5">DENON DJ · NI EDUCATION PARTNER</text>
               </svg>
-              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+              <span class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#f5b942]/40">
                   Ampliar diploma
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
 
             <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Inicial (36 horas)</h3>
             <p class="text-zinc-400 text-xs mt-1 leading-relaxed">
@@ -690,7 +696,7 @@
               <span class="font-mono text-[10px] text-zinc-400">27 Nov. 2025</span>
             </div>
 
-            <div onclick="openCertModal('dja')" class="cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center">
+            <button type="button" onclick="openCertModal('dja')" class="w-full cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center" aria-label="Ampliar certificado Curso de DJ Avanzado">
               <img
                 src="photo_2026-12-09_19-24-23.jpg"
                 alt="Certificado Curso de DJ Avanzado (36h) - Manuel Vargas Pattison"
@@ -709,12 +715,12 @@
                 <text x="66" y="226" text-anchor="middle" fill="#1e293b" font-family="monospace" font-weight="bold" font-size="12">DJA</text>
                 <text x="200" y="230" text-anchor="middle" fill="#27272a" font-family="monospace" font-weight="bold" font-size="9.5">DENON DJ · NI EDUCATION PARTNER</text>
               </svg>
-              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+              <span class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#8b5cf6]/40">
                   Ampliar diploma
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
 
             <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Avanzado (36 horas)</h3>
             <p class="text-zinc-400 text-xs mt-1 leading-relaxed">
@@ -731,7 +737,7 @@
               <span class="font-mono text-[10px] text-zinc-400">5 Mar. 2026</span>
             </div>
 
-            <div onclick="openCertModal('dje')" class="cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center">
+            <button type="button" onclick="openCertModal('dje')" class="w-full cursor-pointer relative rounded-xl overflow-hidden bg-white border border-white/15 aspect-[4/3] flex items-center justify-center" aria-label="Ampliar certificado Curso de DJ Experto">
               <img
                 src="photo_2026-12-09_19-24-05.jpg"
                 alt="Certificado Curso de DJ Experto (25h) - Manuel Vargas Pattison"
@@ -750,12 +756,12 @@
                 <text x="66" y="226" text-anchor="middle" fill="#1e3a8a" font-family="monospace" font-weight="bold" font-size="12">DJE</text>
                 <text x="200" y="230" text-anchor="middle" fill="#27272a" font-family="monospace" font-weight="bold" font-size="9.5">DENON DJ · NI EDUCATION PARTNER</text>
               </svg>
-              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+              <span class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/90 text-white font-mono text-[11px] border border-[#f5b942]/40">
                   Ampliar diploma
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
 
             <h3 class="font-display font-bold text-base text-white mt-3">Curso de DJ Experto (25 horas)</h3>
             <p class="text-zinc-400 text-xs mt-1 leading-relaxed">
@@ -968,7 +974,7 @@
   <!-- =========================================================
        10. MODAL LIGHTBOX PARA CERTIFICADOS ORIGINALES
   ========================================================== -->
-  <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-lg p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true">
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-lg p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-cert-title" aria-describedby="modal-cert-meta">
     <div class="max-w-3xl w-full rounded-2xl bg-[#0f1017] border border-white/20 p-4 sm:p-5 shadow-2xl space-y-3 relative">
       <div class="flex items-center justify-between gap-4">
         <div>
@@ -1254,11 +1260,14 @@
     const modalCertBadge = document.getElementById('modal-cert-badge');
     const modalCertTitle = document.getElementById('modal-cert-title');
     const modalCertMeta = document.getElementById('modal-cert-meta');
+    const closeCertModalBtn = document.getElementById('close-cert-modal');
+    let certModalTrigger = null;
 
     function openCertModal(levelKey) {
       const item = certData[levelKey];
       if (!item) return;
 
+      certModalTrigger = document.activeElement;
       modalCertBadge.textContent = item.badge;
       modalCertTitle.textContent = item.title;
       modalCertMeta.textContent = item.meta;
@@ -1277,13 +1286,43 @@
       `;
 
       certModal.classList.remove('hidden');
+      closeCertModalBtn.focus();
     }
 
-    document.getElementById('close-cert-modal').addEventListener('click', () => {
+    function closeCertModal() {
       certModal.classList.add('hidden');
-    });
+      if (certModalTrigger && typeof certModalTrigger.focus === 'function') {
+        certModalTrigger.focus();
+      }
+      certModalTrigger = null;
+    }
+
+    closeCertModalBtn.addEventListener('click', closeCertModal);
     certModal.addEventListener('click', (e) => {
-      if (e.target === certModal) certModal.classList.add('hidden');
+      if (e.target === certModal) closeCertModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (certModal.classList.contains('hidden')) return;
+
+      if (e.key === 'Escape') {
+        closeCertModal();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusable = certModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     // 7. Envío Automático de Booking por AJAX a info.avana33@gmail.com
