@@ -74,6 +74,15 @@
         linear-gradient(125deg, #09090d 0%, #12141e 48%, #1c1e28 100%);
     }
 
+    .hero-metatron-position {
+      top: calc(100% - 147px);
+    }
+    @media (min-width: 640px) {
+      .hero-metatron-position {
+        top: 50%;
+      }
+    }
+
     /* Máscara radial + lineal en los 4 bordes y translucidez (opacity: 0.78 + lighten) para ver Metatrón detrás */
     .portrait-metatron-blend {
       opacity: 0.78;
@@ -259,7 +268,7 @@
         <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#f5b942]/14 blur-3xl"></div>
 
         <!-- Cubo de Metatrón Completo (13 círculos + 78 líneas sagradas) girando detrás del retrato -->
-        <div class="pointer-events-none absolute right-[2%] sm:right-[4%] top-[88%] -translate-y-1/2 sm:top-1/2 w-[480px] h-[480px] sm:w-[560px] sm:h-[560px] flex items-center justify-center opacity-55" aria-hidden="true">
+        <div class="hero-metatron-position pointer-events-none absolute right-[2%] sm:right-[4%] -translate-y-1/2 w-[480px] h-[480px] sm:w-[560px] sm:h-[560px] flex items-center justify-center opacity-55" aria-hidden="true">
           <svg id="hero-metatron-svg" class="w-full h-full sacred-spin-ccw" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
 
